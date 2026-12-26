@@ -1,11 +1,13 @@
 # Warehouse AGV A* Path Planning (PyBullet 3D Simulation)
 
-An autonomous guided vehicle (**AGV**) navigating a procedurally generated **20 × 20 m (40 × 40 cell) 3D warehouse** in **PyBullet**. It models storage shelves as an occupancy grid, computes collision-free shortest routes with **A\* search**, animates wheeled execution with **LiDAR obstacle ray-casting**, and displays live mission status in a **Tkinter HUD**.
+An autonomous guided vehicle (**AGV**) navigating a procedurally generated **20 × 20 m (40 × 40 cell) 3D warehouse** in **PyBullet**. It models storage shelves as an occupancy grid, computes collision-free shortest routes with **A\* search**, animates the vehicle along the route, draws **simulated LiDAR rays**, and displays live mission status in a **Tkinter HUD**.
 
 ![Warehouse AGV 3D Simulation](assets/agv-warehouse-iso.png)
 
 ## Why This Matters for Supply Chain & Intralogistics
-Warehouse travel accounts for a major share of fulfillment cycle time and operating cost. This simulation demonstrates end-to-end **intralogistics route planning**: translating physical shelf layouts into a discrete occupancy grid, finding guaranteed shortest paths between dock and target bays in ~1 ms, and executing trajectories safely with simulated LiDAR sensing.
+Warehouse travel accounts for a major share of fulfillment cycle time and operating cost. This simulation demonstrates end-to-end **intralogistics route planning**: translating physical shelf layouts into a discrete occupancy grid, finding guaranteed shortest paths between dock and target bays in about 1 ms, and showing the trip in 3D.
+
+> The LiDAR rays only show what a sensor would see. They do not steer the vehicle, which follows the planned route exactly.
 
 ## Key Results (1,000 random layouts)
 
