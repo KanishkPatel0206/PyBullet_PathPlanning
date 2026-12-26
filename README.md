@@ -7,16 +7,18 @@ An autonomous guided vehicle (**AGV**) navigating a procedurally generated **20 
 ## Why This Matters for Supply Chain & Intralogistics
 Warehouse travel accounts for a major share of fulfillment cycle time and operating cost. This simulation demonstrates end-to-end **intralogistics route planning**: translating physical shelf layouts into a discrete occupancy grid, finding guaranteed shortest paths between dock and target bays in ~1 ms, and executing trajectories safely with simulated LiDAR sensing.
 
-## Key Results (50-Layout Benchmark)
-Evaluated across 50 seeded 40 × 40 warehouse layouts at 25% shelf density (`start=(2, 2)`, `goal=(37, 37)`, `0.5 m/cell`):
+## Key Results (1,000 random layouts)
+
+40 × 40 warehouse grids with 25% shelf density, from `start=(2, 2)` to `goal=(37, 37)`:
 
 | Metric | Value |
 |---|---|
-| Grid size | 40 × 40 cells (20 × 20 m, 0.5 m/cell) |
-| Solve rate (reachable layouts) | **98.0%** (49 / 50 layouts) |
-| Median A\* planning time | **1.00 ms** (mean: 1.04 ms) |
-| Mean route length | **35.08 m** (71 steps) |
-| Mean detour vs. Manhattan lower bound | **1.002×** |
+| Layouts where a route was found | **96.5%** (965 of 1,000; in the rest, shelves block every route) |
+| Median planning time | **about 1 ms** |
+| Mean route length | **35.14 m** |
+| Mean detour vs. the straight grid distance | **1.004×** |
+
+Repeat it with `python src/benchmark.py --layouts 1000`. It needs only Python. Planning time depends on your computer.
 
 ![A* Occupancy Grid and Benchmark](assets/agv-astar-map.png)
 
@@ -29,6 +31,7 @@ PyBullet_PathPlanning/
 │   ├── environment.py   # 40×40 warehouse floor, boundary walls, shelf mesh spawning, path markers
 │   ├── planner.py       # 4-connected A* search with Manhattan heuristic & heapq priority queue
 │   ├── robot.py         # AGV URDF loading, steering & wheel animation along planned waypoints
+│   ├── benchmark.py     # Repeats the results above without the 3D simulation
 │   └── hud.py           # Tkinter status dashboard (mapping → planning → navigating → arrived)
 ├── urdf/
 │   └── agv_robot.urdf   # Custom 4-wheel differential-drive AGV model

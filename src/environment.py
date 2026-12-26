@@ -77,7 +77,7 @@ def _make_floor() -> None:
     )
     
     floor_body = p.createMultiBody(0, col_id, vis_id, [0, 0, FLOOR_Z - 0.01])
-    texture_path = str(Path(__file__).parent.parent / "assets" / "pngwing.com.jpg")
+    texture_path = str(Path(__file__).parent.parent / "assets" / "pngwing.com.png")
     
     try:
         tex_id = p.loadTexture(texture_path)
